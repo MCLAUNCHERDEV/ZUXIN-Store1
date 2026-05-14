@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ZUXIN STORE | Pterodactyl Carbon™ | Paket Admin & Unlimited</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 15% 30%, #080c14, #010101);
+            font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+            padding: 2rem 1.2rem;
+            color: #edf2fb;
+        }
+
+        .carbon-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* header */
+        .store-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .brand {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #F5F7FA 0%, #9BA4B5 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+
+        .zuxin-label {
+            background: #000000aa;
+            backdrop-filter: blur(6px);
+            display: inline-block;
+            padding: 0.3rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            border-left: 3px solid #f97316;
+            border-right: 1px solid #f9731666;
+        }
+
+        .badge-carbon {
+            font-size: 0.7rem;
+            color: #9ca3af;
+            background: #1a1f2b;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            margin-top: 8px;
+        }
+
+        /* filter / grid */
+        .pricing-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0 2rem;
+        }
+
+        .ram-card {
+            background: #0f121ae8;
+            backdrop-filter: blur(4px);
+            border-radius: 1.8rem;
+            padding: 1.4rem 1.2rem 1.6rem;
+            width: 210px;
+            transition: all 0.2s ease;
+            border: 1px solid #282f3d;
+            box-shadow: 0 18px 30px -12px black;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .ram-card:hover {
+            transform: translateY(-5px);
+            border-color: #f97316aa;
+            background: #131824f2;
+            box-shadow: 0 22px 35px -14px #000000cc;
+        }
+
+        .ram-size {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(120deg, #fff, #cbd5e6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .ram-sub {
+            font-size: 0.75rem;
+            color: #9aa9c1;
+            margin-top: 4px;
+            letter-spacing: 0.3px;
+        }
+
+        .price {
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 0.7rem 0 0.2rem;
+            color: #fbbf24;
+        }
+
+        .price small {
+            font-size: 0.7rem;
+            color: #98a9c7;
+        }
+
+        .order-trigger {
+            background: #1e2a3e;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-top: 1rem;
+            width: 100%;
+            font-size: 0.85rem;
+            color: #fbbf24;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .order-trigger:hover {
+            background: #2d3f57;
+            color: #ffe6a3;
+        }
+
+        .admin-badge {
+            background: #dc2626;
+            color: white;
+            font-size: 0.6rem;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 20px;
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            box-shadow: 0 0 6px #ff5e5e;
+        }
+
+        .unlimited-icon {
+            font-size: 1.3rem;
+            margin-left: 6px;
+        }
+
+        /* info panel */
+        .info-panel {
+            background: #0a0d14cc;
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem auto;
+            max-width: 800px;
+            text-align: center;
+            font-size: 0.8rem;
+            border: 1px solid #2d3748;
+            color: #cbd5e6;
+        }
+
+        /* overlay modal */
+        .overlay-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000000dd;
+            backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s ease;
+        }
+
+        .overlay-modal.active {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-card {
+            background: #12171f;
+            border-radius: 2rem;
+            width: 340px;
+            padding: 2rem 1.5rem 1.8rem;
+            text-align: center;
+            border: 1px solid #f9731677;
+            box-shadow: 0 30px 45px #000000b3;
+            transform: scale(0.96);
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        .overlay-modal.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .whatsapp-number {
+            background: #1e2a36;
+            padding: 0.5rem;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
+            margin: 1rem 0;
+            color: #25D366;
+            border: 1px solid #25D36655;
+            display: inline-block;
+            width: auto;
+            padding: 0.5rem 1rem;
+        }
+
+        .btn-wa {
+            background: #25D366;
+            border: none;
+            padding: 12px 0;
+            width: 100%;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-top: 0.8rem;
+            cursor: pointer;
+            font-family: inherit;
+            color: #0a0c12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-wa:hover {
+            background: #1da85c;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 1.9rem;
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            cursor: pointer;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 1px solid #1f2a3a;
+            padding-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #6f7d9c;
+        }
+
+        @media (max-width: 680px) {
+            .ram-card { width: 170px; padding: 1rem 0.8rem; }
+            .ram-size { font-size: 1.6rem; }
+            .price { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="carbon-container">
+    <div class="store-header">
+        <div class="brand">⚡ ZUXIN STORE</div>
+        <div class="badge-carbon">CARBON EDITION ⎯ PTERODACTYL HIGH LEVEL</div>
+        <div class="zuxin-label">🏷️ label : ZUXIN STORE • POWERED BY ADMIN PANEL</div>
+    </div>
+
+    <!-- PAKET RAM / UNLIMITED / ADMIN -->
+    <div class="pricing-grid" id="packageGrid">
+        <!-- 1GB sampai 6GB (basic increment 500) -->
+        <!-- 1GB -->
+        <div class="ram-card" data-ram="1" data-price="500" data-label="1 GB" data-type="normal">
+            <div class="ram-size">1 GB</div>
+            <div class="ram-sub">Pterodactyl | 1 vCore</div>
+            <div class="price">Rp 500 <small>/bulan</small></div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- 2GB -->
+        <div class="ram-card" data-ram="2" data-price="1000" data-label="2 GB" data-type="normal">
+            <div class="ram-size">2 GB</div>
+            <div class="ram-sub">Pterodactyl | 1.5 vCore</div>
+            <div class="price">Rp 1.000</div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- 3GB -->
+        <div class="ram-card" data-ram="3" data-price="1500" data-label="3 GB" data-type="normal">
+            <div class="ram-size">3 GB</div>
+            <div class="price">Rp 1.500</div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- 4GB -->
+        <div class="ram-card" data-ram="4" data-price="2000" data-label="4 GB" data-type="normal">
+            <div class="ram-size">4 GB</div>
+            <div class="price">Rp 2.000</div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- 5GB -->
+        <div class="ram-card" data-ram="5" data-price="2500" data-label="5 GB" data-type="normal">
+            <div class="ram-size">5 GB</div>
+            <div class="price">Rp 2.500</div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- 6GB -->
+        <div class="ram-card" data-ram="6" data-price="3000" data-label="6 GB" data-type="normal">
+            <div class="ram-size">6 GB</div>
+            <div class="price">Rp 3.000</div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- 7GB (3500) -->
+        <div class="ram-card" data-ram="7" data-price="3500" data-label="7 GB" data-type="normal">
+            <div class="ram-size">7 GB</div>
+            <div class="price">Rp 3.500</div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- 8GB (4000) -->
+        <div class="ram-card" data-ram="8" data-price="4000" data-label="8 GB" data-type="normal">
+            <div class="ram-size">8 GB</div>
+            <div class="price">Rp 4.000</div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- 9GB (4500) -->
+        <div class="ram-card" data-ram="9" data-price="4500" data-label="9 GB" data-type="normal">
+            <div class="ram-size">9 GB</div>
+            <div class="price">Rp 4.500</div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- 10GB (5000) -->
+        <div class="ram-card" data-ram="10" data-price="5000" data-label="10 GB" data-type="normal">
+            <div class="ram-size">10 GB</div>
+            <div class="price">Rp 5.000</div>
+            <button class="order-trigger">Pilih Paket</button>
+        </div>
+        <!-- UNLIMITED (custom) -->
+        <div class="ram-card" data-ram="∞" data-price="12500" data-label="UNLIMITED" data-type="unlimited">
+            <div class="ram-size">UNLIMITED ∞</div>
+            <div class="ram-sub">CPU tidak terbatas | SSD NVMe</div>
+            <div class="price">Rp 12.500 <small>/bulan</small></div>
+            <button class="order-trigger">Pilih Unlimited</button>
+        </div>
+        <!-- ADMIN PANEL (special package) -->
+        <div class="ram-card" data-ram="ADMIN" data-price="25000" data-label="ADMIN ACCESS" data-type="admin">
+            <div class="admin-badge">🔥 ADMIN</div>
+            <div class="ram-size">👑 ADMIN</div>
+            <div class="ram-sub">Full Pterodactyl Admin | Reseller Panel</div>
+            <div class="price">Rp 25.000 <small>/bulan</small></div>
+            <button class="order-trigger">Order Admin</button>
+        </div>
+    </div>
+
+    <div class="info-panel">
+        💠 **Setiap GB = Rp 500** (1GB=500, 10GB=5000) | 🔥 UNLIMITED: resource tak terbatas + prioritas support<br>
+        🧬 **ADMIN PANEL** : akses penuh ke Node, server management, create user, + WHMCS style 🧬<br>
+        📲 Konfirmasi via WhatsApp, nomor tertera setelah klik paket.
+    </div>
+    <div class="footer-note">
+        © ZUXIN STORE — Carbon Pterodactyl Hosting | Admin & Unlimited Ready
+    </div>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div id="orderModal" class="overlay-modal">
+    <div class="modal-card">
+        <button class="close-modal" id="closeModalBtn">&times;</button>
+        <div class="modal-icon" id="modalIcon">🚀</div>
+        <div id="modalPackageName" style="font-weight: 700; font-size: 1.2rem; margin-bottom: 4px;">Paket 2GB</div>
+        <div id="modalPriceInfo" style="font-size: 0.9rem; margin-bottom: 8px;">Total: Rp 1.000</div>
+        <div id="modalDescExt" style="font-size: 0.7rem; color: #b1c3e0; margin-bottom: 12px;">Standard Pterodactyl</div>
+        <div class="modal-desc">Tekan tombol di bawah untuk order via WhatsApp</div>
+        <div class="whatsapp-number" id="whatsappDisplay">📞 0819-3077-2079</div>
+        <button id="whatsappButton" class="btn-wa">
+            💬 HUBUNGI VIA WHATSAPP
+        </button>
+        <div style="font-size: 0.6rem; margin-top: 12px; color:#7d8bb0;">klik langsung chat ke nomor official ZUXIN</div>
+    </div>
+</div>
+
+<script>
+    // NOMOR WHATSAPP (tetap)
+    const WA_NUMBER = "6281930772079";       // 081930772079
+    const WA_DISPLAY = "0819-3077-2079";
+    
+    let selectedPackage = {
+        ram: null,
+        price: null,
+        label: null,
+        type: 'normal'
+    };
+
+    // Elemen modal
+    const modal = document.getElementById('orderModal');
+    const modalPackageNameSpan = document.getElementById('modalPackageName');
+    const modalPriceInfoSpan = document.getElementById('modalPriceInfo');
+    const modalDescExt = document.getElementById('modalDescExt');
+    const modalIconSpan = document.getElementById('modalIcon');
+    const whatsappBtn = document.getElementById('whatsappButton');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    
+    // fungsi membuka overlay dengan detail paket
+    function openOrderOverlay(ramVal, priceVal, labelName, type = 'normal') {
+        let priceFormatted = new Intl.NumberFormat('id-ID').format(priceVal);
+        modalPackageNameSpan.innerText = `${labelName} Pterodactyl ${type === 'admin' ? '🔥 ADMIN' : (type === 'unlimited' ? '∞' : '')}`;
+        modalPriceInfoSpan.innerText = `💰 Total: Rp ${priceFormatted}`;
+        
+        // custom deskripsi additional
+        if (type === 'admin') {
+            modalDescExt.innerText = '🔧 Akses Admin Panel + Manage Node + Allocations + Unlimited Server';
+            modalIconSpan.innerHTML = '👑';
+        } else if (type === 'unlimited') {
+            modalDescExt.innerText = '✨ RAM UNLIMITED, CPU tanpa batas, bandwidth premium ✨';
+            modalIconSpan.innerHTML = '♾️';
+        } else {
+            modalDescExt.innerText = `📦 ${ramVal} GB Dedicated | Game Panel Pterodactyl | 1/7 support`;
+            modalIconSpan.innerHTML = '🖥️';
+        }
+        
+        selectedPackage.ram = ramVal;
+        selectedPackage.price = priceVal;
+        selectedPackage.label = labelName;
+        selectedPackage.type = type;
+        
+        modal.classList.add('active');
+    }
+    
+    // generate link whatsapp dengan pesan otomatis (sesuai paket)
+    function getWhatsAppLink() {
+        if (!selectedPackage.ram) {
+            return `https://wa.me/${WA_NUMBER}?text=Halo%20ZUXIN%20STORE%2C%20saya%20mau%20order%20hosting%20Pterodactyl.%20Mohon%20info%20lebih%20lanjut.`;
+        }
+        let packageDetail = "";
+        let harga = new Intl.NumberFormat('id-ID').format(selectedPackage.price);
+        if (selectedPackage.type === 'admin') {
+            packageDetail = `*ADMIN PANEL PTERODACTYL* 🔥%0A- Akses penuh Admin & Reseller%0A- Manage semua server%0A- Harga Rp ${harga} / bulan`;
+        } else if (selectedPackage.type === 'unlimited') {
+            packageDetail = `*UNLIMITED HOSTING* ♾️%0A- RAM tak terbatas%0A- CPU / Bandwidth unlimited%0A- Harga Rp ${harga} / bulan`;
+        } else {
+            packageDetail = `*Paket ${selectedPackage.label} Pterodactyl*%0A- RAM : ${selectedPackage.ram} GB%0A- Harga : Rp ${harga} / bulan%0A- Panel Game Grade`;
+        }
+        const message = `Halo ZUXIN STORE%0A%0ASaya tertarik untuk order hosting:%0A${packageDetail}%0A%0ASaya ingin konfirmasi pembayaran dan pembuatan akun. Mohon dibantu, terima kasih! 🙏%0A%0A(ZUXIN CARBON)`;
+        return `https://wa.me/${WA_NUMBER}?text=${message}`;
+    }
+    
+    // Attach event ke semua kartu
+    const cards = document.querySelectorAll('.ram-card');
+    cards.forEach(card => {
+        const ramRaw = card.getAttribute('data-ram');
+        const priceRaw = parseInt(card.getAttribute('data-price'));
+        const labelRaw = card.getAttribute('data-label');
+        let typeRaw = card.getAttribute('data-type') || 'normal';
+        if (labelRaw === "UNLIMITED") typeRaw = 'unlimited';
+        if (labelRaw === "ADMIN ACCESS") typeRaw = 'admin';
+        
+        const orderBtn = card.querySelector('.order-trigger');
+        if (orderBtn) {
+            orderBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openOrderOverlay(ramRaw, priceRaw, labelRaw, typeRaw);
+            });
+        }
+        card.addEventListener('click', (e) => {
+            if (e.target.classList && e.target.classList.contains('order-trigger')) return;
+            openOrderOverlay(ramRaw, priceRaw, labelRaw, typeRaw);
+        });
+    });
+    
+    // Tombol WA di modal
+    whatsappBtn.addEventListener('click', () => {
+        const waLink = getWhatsAppLink();
+        window.open(waLink, '_blank');
+    });
+    
+    // Tutup modal
+    closeModalBtn.addEventListener('click', () => {
+        modal.classList.remove('active');
+    });
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) modal.classList.remove('active');
+    });
+    
+    // tampilkan nomor di modal
+    const waDisplaySpan = document.getElementById('whatsappDisplay');
+    if (waDisplaySpan) waDisplaySpan.innerText = `📞 ${WA_DISPLAY}`;
+    
+    console.log("ZUXIN STORE | Carbon Edition | 1GB .. 10GB + Unlimited + Admin Siap!");
+</script>
+</body>
+</html>
